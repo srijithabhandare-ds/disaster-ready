@@ -1,6 +1,17 @@
 # DISASTER READY
 
-**Know the Danger. Make the Decision. Be Prepared.**
+<p align="center">
+  <strong>Know the Danger. Make the Decision. Be Prepared.</strong>
+</p>
+
+<p align="center">
+  <a href="https://disaster-ready-wine.vercel.app/"><img src="https://img.shields.io/badge/🚀_Live_Demo-Open_Disaster_Ready-0f766e?style=for-the-badge" alt="Live Demo" /></a>
+  <a href="https://github.com/srijithabhandare-ds/disaster-ready"><img src="https://img.shields.io/badge/GitHub-Source_Code-181717?style=for-the-badge&logo=github" alt="GitHub source code" /></a>
+</p>
+
+<p align="center">
+  <em>🌐 Explore the live application: <a href="https://disaster-ready-wine.vercel.app/">disaster-ready-wine.vercel.app</a></em>
+</p>
 
 ![Disaster Ready homepage](docs/screenshots/home-desktop.png)
 
