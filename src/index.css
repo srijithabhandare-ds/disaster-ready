@@ -1,0 +1,453 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  --color-navy-950: #101B2D;
+  --color-navy-900: #17243A;
+  --color-navy-800: #1F304D;
+  --color-canvas: #F5F7FA;
+  --color-surface: #FFFFFF;
+  --color-emergency: #E5484D;
+  --color-emergency-dark: #C9373C;
+  --color-alert: #F59E0B;
+  --color-safety: #16A34A;
+  --color-slate-muted: #64748B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F5F7FA;
+    color: #101B2D;
+    scroll-padding-top: 84px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #101B2D;
+    outline-offset: 2px;
+  }
+
+  svg [role="button"]:focus-visible {
+    outline: none;
+    stroke: #E5484D;
+    stroke-width: 2.5px;
+  }
+
+  .dark-surface :focus-visible,
+  .bg-navy-950 :focus-visible,
+  .bg-navy-900 :focus-visible {
+    outline-color: #FFFFFF;
+  }
+}
+
+/* Skip link accessibility */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  background: #101B2D;
+  color: #FFFFFF;
+  padding: 10px 18px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Calm Mode & Reduced Motion enforcement */
+html.calm-mode *,
+html.calm-mode *::before,
+html.calm-mode *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle architectural grid background helper */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(16, 27, 45, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 27, 45, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-architectural-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Subtle tactile card elevation */
+.card-interactive {
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.18s ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -12px rgba(16, 27, 45, 0.12);
+}
+
+/* Judge Demo Mode highlighted target outline */
+.dr-demo-highlight {
+  position: relative;
+  z-index: 30;
+  box-shadow: 0 0 0 3px #F59E0B, 0 12px 32px -8px rgba(16, 27, 45, 0.28) !important;
+  border-radius: 0.75rem;
+  transition: box-shadow 0.25s ease;
+}
+
+/* Architectural & simulation SVG animations (suppressed in Calm Mode / reduced motion) */
+@keyframes dr-radar-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes dr-route-flow {
+  from {
+    stroke-dashoffset: 44;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dr-beacon-soft {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes dr-rain-fall {
+  0% {
+    transform: translate3d(0, -18px, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(-16px, 48px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes dr-water-drift {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(-18px);
+  }
+}
+
+@keyframes dr-smoke-drift {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate3d(-12px, -6px, 0) scale(1.05);
+    opacity: 0.56;
+  }
+}
+
+@keyframes dr-tremor-subtle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-1.5px, 0.5px, 0);
+  }
+  50% {
+    transform: translate3d(1.5px, -0.5px, 0);
+  }
+  75% {
+    transform: translate3d(-1px, -0.5px, 0);
+  }
+}
+
+.animate-dr-radar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dr-radar-pulse 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-dr-route {
+  animation: dr-route-flow 2.4s linear infinite;
+}
+
+.animate-dr-beacon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dr-beacon-soft 2.8s ease-in-out infinite;
+}
+
+.animate-dr-rain {
+  animation: dr-rain-fall 1.4s linear infinite;
+}
+
+.animate-dr-water {
+  animation: dr-water-drift 4.5s ease-in-out infinite;
+}
+
+.animate-dr-smoke {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dr-smoke-drift 5.5s ease-in-out infinite;
+}
+
+.animate-dr-tremor {
+  animation: dr-tremor-subtle 0.65s ease-in-out infinite;
+}
+
+@keyframes dr-wave-slide-slow {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-44px, 1.5px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dr-wave-slide-mid {
+  0% {
+    transform: translate3d(-32px, 0, 0);
+  }
+  50% {
+    transform: translate3d(18px, -2px, 0);
+  }
+  100% {
+    transform: translate3d(-32px, 0, 0);
+  }
+}
+
+@keyframes dr-wave-slide-fast {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-58px, 1px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dr-evac-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dr-ripple-expand {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes dr-flame-soft {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scaleY(1.1) scaleX(0.95);
+    opacity: 0.94;
+  }
+}
+
+@keyframes dr-tree-gale {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes dr-hazard-soft {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+.animate-dr-wave-slow {
+  animation: dr-wave-slide-slow 6.5s ease-in-out infinite;
+}
+
+.animate-dr-wave-mid {
+  animation: dr-wave-slide-mid 4.6s ease-in-out infinite;
+}
+
+.animate-dr-wave-fast {
+  animation: dr-wave-slide-fast 3.2s ease-in-out infinite;
+}
+
+.animate-dr-evac-flow {
+  animation: dr-evac-flow 1.4s linear infinite;
+}
+
+.animate-dr-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dr-ripple-expand 2.2s ease-out infinite;
+}
+
+.animate-dr-flame {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: dr-flame-soft 1.8s ease-in-out infinite;
+}
+
+.animate-dr-tree-gale {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: dr-tree-gale 2.4s ease-in-out infinite;
+}
+
+.animate-dr-hazard-soft {
+  animation: dr-hazard-soft 2.2s ease-in-out infinite;
+}
+
+@keyframes dr-caustic-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(-28px, 0, 0);
+    opacity: 0.52;
+  }
+}
+
+@keyframes dr-sky-ambient {
+  0%, 88%, 100% {
+    opacity: 0.12;
+  }
+  92% {
+    opacity: 0.32;
+  }
+  95% {
+    opacity: 0.16;
+  }
+}
+
+.animate-dr-caustic {
+  animation: dr-caustic-drift 5.2s ease-in-out infinite;
+}
+
+.animate-dr-sky-ambient {
+  animation: dr-sky-ambient 7.5s ease-in-out infinite;
+}
+
+/* Throttled lightweight CSS-variable parallax layers */
+.dr-parallax-bg {
+  transform: translate3d(calc(var(--dr-px, 0px) * -0.6), calc(var(--dr-py, 0px) * -0.45), 0);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dr-parallax-mid {
+  transform: translate3d(calc(var(--dr-px, 0px) * 0.25), calc(var(--dr-py, 0px) * 0.2), 0);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dr-parallax-fg {
+  transform: translate3d(calc(var(--dr-px, 0px) * 0.55), calc(var(--dr-py, 0px) * 0.35), 0);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.calm-mode .dr-parallax-bg,
+html.calm-mode .dr-parallax-mid,
+html.calm-mode .dr-parallax-fg,
+html.sim-paused .dr-parallax-bg,
+html.sim-paused .dr-parallax-mid,
+html.sim-paused .dr-parallax-fg {
+  transform: none !important;
+}
+
+html.sim-paused .animate-dr-radar,
+html.sim-paused .animate-dr-route,
+html.sim-paused .animate-dr-beacon,
+html.sim-paused .animate-dr-rain,
+html.sim-paused .animate-dr-water,
+html.sim-paused .animate-dr-smoke,
+html.sim-paused .animate-dr-tremor,
+html.sim-paused .animate-dr-wave-slow,
+html.sim-paused .animate-dr-wave-mid,
+html.sim-paused .animate-dr-wave-fast,
+html.sim-paused .animate-dr-evac-flow,
+html.sim-paused .animate-dr-ripple,
+html.sim-paused .animate-dr-flame,
+html.sim-paused .animate-dr-tree-gale,
+html.sim-paused .animate-dr-hazard-soft,
+html.sim-paused .animate-dr-caustic,
+html.sim-paused .animate-dr-sky-ambient {
+  animation-play-state: paused !important;
+}
+
