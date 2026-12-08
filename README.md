@@ -17,6 +17,22 @@
 
 An India-focused, frontend-only emergency preparedness and disaster decision-training platform. Disaster Ready combines a searchable emergency guide library with interactive simulations designed to help people practise safer decisions before an emergency occurs.
 
+## The Problem
+
+During an emergency, knowing the right advice and being able to act on it under pressure are two different things. People may hesitate, panic, follow unverified instructions, or struggle to make safe decisions when information is incomplete and situations are changing quickly.
+
+Traditional information pages can explain what someone *should* do, but they rarely let people practise making decisions under pressure or understand how those decisions may affect an unfolding situation.
+
+## Our Approach
+
+Disaster Ready brings emergency learning and decision practice together:
+
+- **Learn:** Find structured before, during, and after guidance through a searchable emergency library.
+- **Practise:** Experience fictional disaster scenarios, assess changing conditions, and make decisions under time pressure.
+- **Reflect:** Review an Incident Report that explains recorded choices, modeled consequences, missed opportunities, and safer alternatives.
+
+The goal is to help people build awareness and practise thoughtful decision-making before an emergency happens.
+
 > **Safety notice:** Disaster Ready is an educational training project, not an emergency dispatch service or a substitute for official instructions, trained responders, or medical professionals. In an immediate emergency in India, call **112**.
 
 ## What is included
@@ -108,9 +124,13 @@ The guide catalogue contains 46 structured entries and names official organisati
 
 The regional profiles provide general preparedness context. They are not live alerts, hazard forecasts, or a substitute for local authority information.
 
-## Competition
+## Achievement
 
-**PixelCraft — 2nd place.**
+<p align="center">
+  <img src="https://img.shields.io/badge/PIXELCRAFT-RUNNER--UP%20%7C%202ND%20PLACE-f4b942?style=for-the-badge" alt="PixelCraft Runner-Up — 2nd Place" />
+</p>
+
+**Recognised as Runner-Up (2nd Place) at PixelCraft** for our disaster preparedness and interactive decision-training project.
 
 ## Project documentation
 
