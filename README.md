@@ -17,11 +17,15 @@
 
 An India-focused, frontend-only emergency preparedness and disaster decision-training platform. Disaster Ready combines a searchable emergency guide library with interactive simulations designed to help people practise safer decisions before an emergency occurs.
 
-## The Problem
+## Problem Statement
 
-During an emergency, knowing the right advice and being able to act on it under pressure are two different things. People may hesitate, panic, follow unverified instructions, or struggle to make safe decisions when information is incomplete and situations are changing quickly.
+Design a pure frontend Disaster Ready Simulator (HTML, CSS, and JavaScript, or any frontend stack; no backend of any kind) that forces users to confront real human behaviour under a genuine threat such as a structural fire or earthquake. The experience must open with fifteen seconds of near-total silence and inactivity; if the user does nothing, the run records that they waited for someone else to lead and fails. Make this silence deliberate, not a bug.
 
-Traditional information pages can explain what someone *should* do, but they rarely let people practise making decisions under pressure or understand how those decisions may affect an unfolding situation.
+Wrong choices must never receive immediate feedback: the interface must look ordinary, safe, and fully functional until a final Incident Report reconstructs every delayed decision and its real consequences, in non-graphic language. Include at least one dialogue from a Building Authority or Panicked Colleague that gives misleading instructions in a calm, competent tone, forcing a choice between obedience and personal moral responsibility.
+
+Include custom illustrated graphics, a live danger meter, a visible countdown, smooth transitions and motion, and a layout that works on a laptop screen. Add a "Calm Mode" toggle that removes flashing (no more than three flashes per second) and stops all moving content, plus a "Replay" button on the final report. All timers, delayed-consequence state, dialogue, and accessibility controls must be fully functional client-side code.
+
+Label the entire experience clearly as a training simulation. Make the silence dangerous, the choices ethically heavy, and the final report unforgettable.
 
 ## Our Approach
 
